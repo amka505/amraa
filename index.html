@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Search</title>
+
+    <style>
+        #jor {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+        }
+
+        .jorcss {
+            background-color: aqua;
+            padding: 5px;
+            min-height: 195px;
+        }
+
+        .jorcss h1 {
+            font-size: 15px;
+        }
+
+        .jorcss img {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="jor"></div>
+
+    <script>
+        let jor = document.getElementById("jor");
+
+        let haih = prompt("Хайх хоолоо энд бичнэ үү");
+
+        let url = "https://forkify-api.jonas.io/api/v2/recipes?search=" + haih;
+
+        fetch(url)
+            .then((res) => res.json())
+            .then((jornuud) => {
+
+                jor.innerHTML = "";
+
+                for (let i = 0; i < jornuud.data.recipes.length && i < 8; i++) {
+
+                    jor.innerHTML += `
+                        <div class="jorcss">
+                            <h1>${jornuud.data.recipes[i].publisher}</h1>
+                            <img src="${jornuud.data.recipes[i].image_url}">
+                        </div>
+                    `;
+                }
+
+            })
+            .catch((error) => {
+                console.log("Алдаа гарлаа:", error);
+            });
+
+    </script>
+
+</body>
+</html>
